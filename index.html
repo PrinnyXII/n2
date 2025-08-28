@@ -1,76 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Nephis — Painel (Atualizado)</title>
-  <meta name="description" content="Painel do Nephis com sistema de atributos, skills, inventário, missões e barras de necessidades." />
-  <style>
-    :root{--bg:#0b0e14;--bg-soft:#121826;--card:#151c2f;--text:#e8ecf1;--muted:#a9b3c7;--brand:#70a9ff;--brand-2:#88ffcc;--border:#26324a;--shadow:0 10px 30px rgba(0,0,0,.35);--radius:12px}
-    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Arial;background:url('https://github.com/PrinnyXII/st/blob/main/rep/M.jpg?raw=true') center/cover fixed no-repeat;color:var(--text)}
-    .container{max-width:1200px;margin:28px auto;padding:16px}
-    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .orb{width:36px;height:36px;border-radius:999px;background:radial-gradient(circle at 30% 30%,var(--brand) 0%,var(--brand-2) 60%);box-shadow:inset 0 0 18px rgba(255,255,255,.15),var(--shadow)}
-    h1{font-size:18px;margin:0}
-
-    .actions{display:flex;gap:8px}
-    button, .btn{background:linear-gradient(180deg,var(--brand),var(--brand-2));color:#0b0e14;font-weight:700;border:none;border-radius:10px;padding:8px 12px;cursor:pointer}
-    button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
-
-    .grid{display:grid;grid-template-columns:320px 1fr;gap:16px}
-    @media (max-width:980px){.grid{grid-template-columns:1fr}}
-    .card{background:rgba(21,28,47,0.92);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border)}
-    .bd{padding:14px}
-
-    .profile .row{display:flex;gap:8px;align-items:center}
-    input[type=text]{flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text)}
-    .tag{padding:6px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);color:var(--muted);font-size:12px}
-
-    .bar{width:100%;height:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:999px;overflow:hidden;position:relative}
-    .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));width:0%;transition:width .35s}
-    .bar .txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#0b0e14;mix-blend-mode:overlay;font-weight:700}
-
-    .stats{display:grid;gap:8px;margin-top:12px}
-    .stat{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
-    .stat .name{font-weight:700}
-    .stat .val{width:56px;text-align:center;padding:8px 6px;border-radius:8px;background:var(--bg-soft);border:1px solid var(--border)}
-    .stat .controls{display:flex;gap:6px}
-    .iconbtn{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);cursor:pointer}
-
-    .derived{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
-    .pill{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.02))}
-
-    .tabs{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--border)}
-    .tab{padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);cursor:pointer}
-    .tab.active{background:linear-gradient(180deg,var(--brand),var(--brand-2));color:#0b0e14;font-weight:800}
-
-    .panel{padding:14px}
-    .table{width:100%;border-collapse:collapse}
-    .table th,.table td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
-
-    dialog.modal{border:1px solid var(--border);border-radius:12px;background:rgba(21,28,47,0.95);color:var(--text);padding:0;box-shadow:var(--shadow);max-width:640px;width:90vw}
-    dialog.modal::backdrop{background:rgba(0,0,0,.5)}
-
-    .toast{position:fixed;bottom:20px;right:20px;background:rgba(21,28,47,0.98);color:var(--text);padding:12px 14px;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(8px);transition:all .25s}
-    .toast.show{opacity:1;pointer-events:auto;transform:translateY(0)}
-
-    /* Necessidades (estilo simples, responsivo) */
-    .needs-grid{display:grid;gap:8px}
-    .status-bar{font-weight:700}
-    .progress-bar{width:100%;height:18px;border-radius:8px;background:#222;border:1px solid var(--border);overflow:hidden}
-    .mental-bar{height:100%;border-radius:8px;transition:width .25s ease;background:#33cc33}
-
-    /* pequenas utilidades */
-    .muted{color:var(--muted)}
-    .right{margin-left:auto}
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Status Nephis — Versão Avançada</title>
+<meta name="description" content="Painel do Nephis com HUD estilo original, atributos, skills, inventário, missões, classes, títulos, bênçãos e necessidades." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css" />
+<style>
+  /* Paleta e base (mantém aparência escura do seu index original) */
+  :root{
+    --bg:#0b0e14; --bg-soft:#0f1724; --card:#0e1220; --text:#e8eef8; --muted:#9fb1d1;
+    --brand:#6ea8ff; --accent:#88ffcc; --warn:#ffcc66; --danger:#ff6b6b;
+    --border:#26324a; --shadow:0 10px 30px rgba(0,0,0,.45); --radius:14px;
+    --glass: rgba(255,255,255,0.03);
+  }
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial;background:url('https://raw.githubusercontent.com/PrinnyXII/st/main/rep/M.jpg') center/cover fixed no-repeat;color:var(--text)}
+  .container{max-width:1240px;margin:26px auto;padding:16px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .orb{width:44px;height:44px;border-radius:999px;background:radial-gradient(circle at 30% 30%,var(--brand) 0%,var(--accent) 60%);box-shadow:inset 0 0 18px rgba(255,255,255,.08),var(--shadow)}
+  h1{font-size:18px;margin:0}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  button, .btn{background:linear-gradient(180deg,var(--brand),var(--accent));color:#071124;font-weight:700;border:none;border-radius:10px;padding:8px 12px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  button.bad{background:linear-gradient(180deg,var(--danger),#ff8a8a);color:#fff}
+  .grid{display:grid;grid-template-columns:360px 1fr;gap:16px}
+  @media (max-width:1000px){ .grid{grid-template-columns:1fr} }
+  .card{background:linear-gradient(180deg,rgba(0,0,0,.45), rgba(255,255,255,0.02));border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border)}
+  .bd{padding:14px}
+  .profile .row{display:flex;gap:8px;align-items:center}
+  input[type=text], textarea{flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text)}
+  .tag{padding:6px 10px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);color:var(--muted);font-size:12px}
+  .bar{width:100%;height:12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:999px;overflow:hidden;position:relative}
+  .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0%;transition:width .45s cubic-bezier(.2,.9,.2,1)}
+  .bar .txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#071124;mix-blend-mode:overlay;font-weight:800}
+  .stats{display:grid;gap:10px;margin-top:12px}
+  .stat{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center}
+  .stat .gif{width:44px;height:44px;border-radius:8px;overflow:hidden;border:1px solid var(--border);display:grid;place-items:center;background:#000}
+  .stat .name{font-weight:800}
+  .stat .val{min-width:74px;text-align:center;padding:6px 8px;border-radius:8px;background:var(--bg-soft);border:1px solid var(--border);font-weight:700}
+  .controls{display:flex;gap:6px}
+  .iconbtn{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);cursor:pointer}
+  .derived{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .pill{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.02))}
+  .tabs{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .tab{padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--bg-soft);cursor:pointer}
+  .tab.active{background:linear-gradient(180deg,var(--brand),var(--accent));color:#071124;font-weight:800}
+  .panel{padding:14px}
+  .table{width:100%;border-collapse:collapse}
+  .table th,.table td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+  dialog.modal{border:1px solid var(--border);border-radius:12px;background:rgba(14,18,28,0.98);color:var(--text);padding:0;box-shadow:var(--shadow);max-width:760px;width:92vw}
+  dialog.modal::backdrop{background:rgba(0,0,0,.5)}
+  .toast{position:fixed;bottom:20px;right:20px;background:linear-gradient(180deg,rgba(12,16,24,.95),rgba(21,28,47,.95));color:var(--text);padding:12px 14px;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(10px);transition:all .25s}
+  .toast.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .needs-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .status-bar{font-weight:800}
+  .progress-bar{width:100%;height:12px;border-radius:8px;background:#111;border:1px solid var(--border);overflow:hidden}
+  .mental-bar{height:100%;border-radius:8px;transition:width .25s ease;background:#33cc33}
+  .muted{color:var(--muted)}
+  .right{margin-left:auto}
+  .mini{font-size:12px;color:var(--muted)}
+  .buff-list{display:flex;flex-wrap:wrap;gap:8px}
+  .buff{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid var(--border);font-weight:700}
+  /* animação level-up */
+  .xp-glow{box-shadow:0 0 30px 6px rgba(110,168,255,.12), inset 0 0 12px rgba(255,255,255,.02);transform:scale(1.02);transition:all .45s}
+</style>
 </head>
 <body>
   <div class="container">
     <header class="topbar">
-      <div class="brand"><div class="orb" aria-hidden="true"></div><h1>Status — Nephis (Painel Atualizado)</h1></div>
+      <div class="brand"><div class="orb" aria-hidden="true"></div><h1>Status — Nephis (HUD Avançado)</h1></div>
       <div class="actions">
         <button id="btnTheme" class="ghost" title="Alternar tema (T)">Tema</button>
         <button id="btnSave" class="ghost" title="Salvar (S)">Salvar</button>
@@ -82,45 +82,69 @@
     </header>
 
     <div class="grid">
-      <!-- Coluna lateral: Perfil & Atributos -->
+      <!-- LATERAL (perfil + atributos) -->
       <section class="card">
-        <div class="hd"><h2>Perfil</h2></div>
+        <div class="hd"><strong>Perfil</strong><span class="mini">Painel e informações</span></div>
         <div class="bd profile">
-          <div class="row"><input id="name" type="text" placeholder="Nome do Herói" /></div>
-          <div class="row">
-            <input id="title" type="text" placeholder="Título (ex.: Herdeiro do Relâmpago)" />
-            <span id="rank" class="tag">Rank F</span>
-            <span id="classTag" class="tag">Classe: —</span>
+          <div class="row" style="align-items:flex-end;">
+            <div style="display:flex;gap:10px;align-items:center;">
+              <img src="https://raw.githubusercontent.com/PrinnyXII/st/main/rep/nephismanawirebfl.gif" alt="avatar" style="width:86px;height:86px;border-radius:12px;border:1px solid var(--border);object-fit:cover" />
+              <div style="min-width:220px">
+                <input id="name" type="text" placeholder="Nome do Herói" />
+                <div style="height:6px"></div>
+                <input id="title" type="text" placeholder="Título (Ex.: O Evoluído)" />
+              </div>
+            </div>
+            <div style="margin-left:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+              <div class="tag" id="classTag">Classes: —</div>
+              <div class="tag" id="titlesTag">Títulos: —</div>
+            </div>
           </div>
 
-          <div class="row" style="align-items:baseline;">
-            <div class="grow">
+          <div style="height:10px"></div>
+          <div class="row" style="align-items:center;">
+            <div style="flex:1">
               <small class="muted">Nível <b id="lvl">1</b> • Pontos: <b id="pts">0</b></small>
               <div style="height:8px"></div>
               <div class="bar" title="Experiência"><span id="xpBar" style="width:0%"></span><div class="txt" id="xpTxt">0 / 100 EXP</div></div>
             </div>
-            <button id="btnGainXP" class="ghost" title="Ganhar 25 EXP (N)">+25 EXP</button>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-left:12px">
+              <button id="btnGainXP" class="ghost" title="Ganhar 25 EXP (N)">+25 EXP</button>
+              <div class="tag mini" id="rank">Rank S</div>
+            </div>
           </div>
 
-          <div class="derived">
-            <div class="pill"><span>HP</span><b id="hp">100</b></div>
-            <div class="pill"><span>MP</span><b id="mp">50</b></div>
-            <div class="pill"><span>ATK</span><b id="atk">10</b></div>
-            <div class="pill"><span>DEF</span><b id="def">6</b></div>
-            <div class="pill"><span>CRIT</span><b id="crit">5%</b></div>
-            <div class="pill"><span>ESQ</span><b id="dodge">3%</b></div>
+          <div class="derived" style="margin-top:12px">
+            <div class="pill"><div><small class="mini">HP</small><div style="font-weight:900" id="hp">0</div></div><div class="mini" id="hp-buffs">(+0)</div></div>
+            <div class="pill"><div><small class="mini">MP</small><div style="font-weight:900" id="mp">0</div></div><div class="mini" id="mp-buffs">(+0)</div></div>
+            <div class="pill"><div><small class="mini">CARRY</small><div style="font-weight:900" id="carry">0</div></div><div class="mini" id="carry-buffs">(+0)</div></div>
+            <div class="pill"><div><small class="mini">ATK</small><div style="font-weight:900" id="atk">0</div></div><div class="mini" id="atk-buffs">(+0)</div></div>
+            <div class="pill"><div><small class="mini">DEF</small><div style="font-weight:900" id="def">0</div></div><div class="mini" id="def-buffs">(+0)</div></div>
+            <div class="pill"><div><small class="mini">CRIT</small><div style="font-weight:900" id="crit">0%</div></div><div class="mini" id="crit-buffs">(+0)</div></div>
+            <div class="pill"><div><small class="mini">DODGE</small><div style="font-weight:900" id="dodge">0%</div></div><div class="mini" id="dodge-buffs">(+0)</div></div>
           </div>
 
-          <div class="space" style="height:10px"></div>
-          <div class="hd" style="margin:0;padding:8px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid var(--border)"><strong>Atributos</strong> <span class="muted right">Pontos não alocados: <b id="pool">0</b></span></div>
+          <div style="height:12px"></div>
+          <div class="hd" style="margin:0;padding:8px;border-radius:10px;background:var(--glass);border:1px solid var(--border)"><strong>Atributos</strong> <span class="muted right">Pontos não alocados: <b id="pool">0</b></span></div>
           <div id="stats" class="stats"></div>
+
+          <div style="height:12px"></div>
+          <!-- Painel rápido de bônus ativos -->
+          <div class="hd" style="margin:0;padding:8px;border-radius:10px;background:var(--glass);border:1px solid var(--border);margin-top:8px">
+            <strong>Bônus Ativos</strong>
+            <div class="mini muted">Mostrando fontes aplicadas (classes/títulos/bênçãos)</div>
+          </div>
+          <div class="bd">
+            <div class="buff-list" id="activeBuffs"></div>
+          </div>
         </div>
       </section>
 
-      <!-- Coluna principal: Abas -->
+      <!-- PRINCIPAL (abas e conteúdo) -->
       <section class="card">
         <div class="tabs" role="tablist">
           <button class="tab active" data-tab="status">Status</button>
+          <button class="tab" data-tab="classes">Classes / Títulos</button>
           <button class="tab" data-tab="habilidades">Habilidades</button>
           <button class="tab" data-tab="inventario">Inventário</button>
           <button class="tab" data-tab="missoes">Missões</button>
@@ -128,395 +152,843 @@
           <button class="tab" data-tab="necessidades">Necessidades</button>
         </div>
 
+        <!-- STATUS -->
         <div class="panel" id="tab-status" role="tabpanel">
           <h3 style="margin-top:0">Resumo</h3>
-          <p class="muted">Nome, nível, classes e títulos aparecem no topo. Use as abas para gerenciar habilidades, inventário e missões.</p>
+          <p class="muted">Este é o painel principal. Use as abas para gerenciar classes, títulos, habilidades, inventário e missões.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+            <div class="card" style="padding:10px">
+              <strong>Informações</strong>
+              <div class="mini muted" style="margin-top:6px">Nome, Título, Rank, Classes e Títulos equipados aparecem no topo.</div>
+              <div style="height:8px"></div>
+              <div class="mini">Nome: <b id="infoName">—</b></div>
+              <div class="mini">Título: <b id="infoTitle">—</b></div>
+              <div class="mini">Level: <b id="infoLevel">—</b></div>
+              <div class="mini">Pool: <b id="infoPool">—</b></div>
+            </div>
+            <div class="card" style="padding:10px">
+              <strong>Derivadas</strong>
+              <div class="mini" style="margin-top:6px">HP/MP/ATK/DEF/CRIT/DODGE/Carry (com bônus mostrados).</div>
+              <div style="height:8px"></div>
+              <div class="mini">HP: <b id="infoHP">—</b> (<span id="infoHPB"></span>)</div>
+              <div class="mini">MP: <b id="infoMP">—</b> (<span id="infoMPB"></span>)</div>
+              <div class="mini">ATK: <b id="infoATK">—</b> (<span id="infoATKB"></span>)</div>
+            </div>
+          </div>
         </div>
 
+        <!-- CLASSES / TITULOS / BENÇÃOS -->
+        <div class="panel" id="tab-classes" hidden>
+          <h3>Classes e Títulos</h3>
+          <p class="muted">Aqui você gerencia classes (pode equipar múltiplas), títulos e bênçãos. Ative/desative para aplicar bônus.</p>
+
+          <div style="display:grid;grid-template-columns:1fr 360px;gap:12px;margin-top:12px">
+            <div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <input id="classAddName" type="text" placeholder="Adicionar classe (ex.: Mago)" />
+                <button id="addClass" class="ghost">Adicionar</button>
+              </div>
+              <div style="height:10px"></div>
+              <table class="table" id="classesTable">
+                <thead><tr><th>Classe</th><th>Bônus</th><th>Ações</th></tr></thead>
+                <tbody></tbody>
+              </table>
+
+              <div style="height:12px"></div>
+
+              <div style="display:flex;gap:8px;align-items:center">
+                <input id="titleAddName" type="text" placeholder="Adicionar título (ex.: Time eater)" />
+                <button id="addTitle" class="ghost">Adicionar</button>
+              </div>
+              <div style="height:10px"></div>
+              <table class="table" id="titlesTable">
+                <thead><tr><th>Título</th><th>Bônus</th><th>Ações</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div>
+              <div class="card" style="padding:12px">
+                <strong>Bênçãos / Authorities</strong>
+                <p class="mini muted">Bênçãos são efeitos especiais com duração ou passivos. Authorities são poderes raros.</p>
+                <div style="height:8px"></div>
+                <div style="display:flex;gap:8px">
+                  <input id="blessingName" type="text" placeholder="Bênção (Ex.: Luz antiga)" />
+                  <button id="addBlessing" class="ghost">Adicionar</button>
+                </div>
+                <div style="height:8px"></div>
+                <div id="blessingsList" style="display:grid;gap:8px"></div>
+              </div>
+
+              <div style="height:12px"></div>
+
+              <div class="card" style="padding:12px">
+                <strong>Ativar/Desativar Tudo</strong>
+                <div style="height:8px"></div>
+                <button id="toggleAllClasses" class="ghost">Ativar/Desativar Classes</button>
+                <button id="toggleAllTitles" class="ghost">Ativar/Desativar Títulos</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HABILIDADES -->
         <div class="panel" id="tab-habilidades" hidden>
-          <div class="row"><input id="skillName" class="grow" type="text" placeholder="Nova habilidade (ex.: Corte do Trovão)" /><input id="skillCost" type="number" placeholder="Custo MP" min="0" style="width:120px"/><button id="addSkill">Adicionar</button></div>
-          <table class="table" id="skillsTable"><thead><tr><th>Nome</th><th>Nível</th><th>Custo</th><th>Ações</th></tr></thead><tbody></tbody></table>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="skillName" class="grow" type="text" placeholder="Nova habilidade (ex.: Corte do Trovão)" />
+            <input id="skillCost" type="number" placeholder="Custo MP" min="0" style="width:120px" />
+            <button id="addSkill">Adicionar</button>
+          </div>
+          <table class="table" id="skillsTable" style="margin-top:10px"><thead><tr><th>Nome</th><th>Nível</th><th>Custo</th><th>Ações</th></tr></thead><tbody></tbody></table>
         </div>
 
+        <!-- INVENTARIO -->
         <div class="panel" id="tab-inventario" hidden>
-          <div class="row"><input id="itemName" class="grow" type="text" placeholder="Item (ex.: Espada Enferrujada)" /><input id="itemQty" type="number" min="1" value="1" style="width:100px"/><button id="addItem">Adicionar</button><span class="right muted">Peso: <b id="weight">0</b> / <b id="carry">40</b></span></div>
-          <table class="table" id="invTable"><thead><tr><th>Item</th><th>Qtd</th><th>Peso</th><th>Ações</th></tr></thead><tbody></tbody></table>
-          <div class="row" style="margin-top:8px"><div class="tag">Arma: <b id="equipWeapon">-</b></div><div class="tag">Armadura: <b id="equipArmor">-</b></div><div class="tag">Acessório: <b id="equipAcc">-</b></div></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="itemName" class="grow" type="text" placeholder="Item (ex.: Espada Enferrujada)" />
+            <input id="itemQty" type="number" min="1" value="1" style="width:100px" />
+            <button id="addItem">Adicionar</button>
+            <div class="mini muted right">Peso: <b id="weight">0</b> / <b id="carry">40</b></div>
+          </div>
+          <table class="table" id="invTable" style="margin-top:10px"><thead><tr><th>Item</th><th>Qtd</th><th>Peso</th><th>Ações</th></tr></thead><tbody></tbody></table>
+          <div style="height:10px"></div>
+          <div style="display:flex;gap:8px"><div class="tag">Arma: <b id="equipWeapon">-</b></div><div class="tag">Armadura: <b id="equipArmor">-</b></div><div class="tag">Acessório: <b id="equipAcc">-</b></div></div>
         </div>
 
+        <!-- MISSÕES -->
         <div class="panel" id="tab-missoes" hidden>
-          <div class="row"><input id="questName" class="grow" type="text" placeholder="Nova missão (ex.: Derrotar o Lobo Alfa)" /><button id="addQuest">Adicionar</button></div>
-          <table class="table" id="questTable"><thead><tr><th>Missão</th><th>Status</th><th>Ações</th></tr></thead><tbody></tbody></table>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="questName" class="grow" type="text" placeholder="Nova missão (ex.: Derrotar o Lobo Alfa)" />
+            <button id="addQuest">Adicionar</button>
+          </div>
+          <table class="table" id="questTable" style="margin-top:10px"><thead><tr><th>Missão</th><th>Status</th><th>Ações</th></tr></thead><tbody></tbody></table>
         </div>
 
+        <!-- REGISTRO / LOG -->
         <div class="panel" id="tab-registro" hidden>
-          <div id="log" style="display:grid;gap:8px"></div>
+          <h3 style="margin-top:0">Registro de Ações</h3>
+          <div id="log" style="display:grid;gap:8px;max-height:420px;overflow:auto"></div>
         </div>
 
-        <!-- Necessidades: integrado como aba -->
+        <!-- NECESSIDADES -->
         <div class="panel" id="tab-necessidades" hidden>
-          <h3>Necessidades Básicas</h3>
-          <div class="needs-grid">
-            <div class="status-bar"><strong>Higiene:</strong><div class="progress-bar" id="hygiene-bar"><div class="mental-bar" id="mental-hygiene-bar" style="width:100%"></div></div><p><span id="hygiene-percentage">100</span>%</p></div>
-            <div class="status-bar"><strong>Banheiro:</strong><div class="progress-bar" id="bathroom-bar"><div class="mental-bar" id="mental-bathroom-bar" style="width:20%"></div></div><p><span id="bathroom-percentage">20</span>%</p></div>
-            <div class="status-bar"><strong>Sono:</strong><div class="progress-bar" id="sleep-bar"><div class="mental-bar" id="mental-sleep-bar" style="width:80%"></div></div><p><span id="sleep-percentage">80</span>%</p></div>
-            <div class="status-bar"><strong>Fome:</strong><div class="progress-bar" id="hunger-bar"><div class="mental-bar" id="mental-hunger-bar" style="width:50%"></div></div><p><span id="hunger-percentage">50</span>%</p></div>
-            <div class="status-bar"><strong>Sede:</strong><div class="progress-bar" id="thirst-bar"><div class="mental-bar" id="mental-thirst-bar" style="width:40%"></div></div><p><span id="thirst-percentage">40</span>%</p></div>
-            <div class="status-bar"><strong>Diversão:</strong><div class="progress-bar" id="fun-bar"><div class="mental-bar" id="mental-fun-bar" style="width:75%"></div></div><p><span id="fun-percentage">75</span>%</p></div>
-            <div class="status-bar"><strong>Social:</strong><div class="progress-bar" id="social-bar"><div class="mental-bar" id="mental-social-bar" style="width:60%"></div></div><p><span id="social-percentage">60</span>%</p></div>
-            <div class="status-bar"><strong>Foco:</strong><div class="progress-bar" id="focus-bar"><div class="mental-bar" id="mental-focus-bar" style="width:80%"></div></div><p><span id="focus-percentage">80</span>%</p></div>
-            <div class="status-bar"><strong>Autoestima:</strong><div class="progress-bar" id="selfesteem-bar"><div class="mental-bar" id="mental-selfesteem-bar" style="width:65%"></div></div><p><span id="selfesteem-percentage">65</span>%</p></div>
+          <h3>Necessidades</h3>
+          <div class="needs-grid" style="margin-top:12px">
+            <div class="card" style="padding:10px">
+              <strong>Higiene</strong>
+              <div style="height:8px"></div>
+              <div class="progress-bar" id="hygiene-bar"><div class="mental-bar" id="mental-hygiene-bar" style="width:100%"></div></div>
+              <p class="mini">Valor: <span id="hygiene-percentage">100</span>%</p>
+            </div>
+            <div class="card" style="padding:10px">
+              <strong>Sono</strong>
+              <div style="height:8px"></div>
+              <div class="progress-bar" id="sleep-bar"><div class="mental-bar" id="mental-sleep-bar" style="width:80%"></div></div>
+              <p class="mini">Valor: <span id="sleep-percentage">80</span>%</p>
+            </div>
+            <div class="card" style="padding:10px">
+              <strong>Fome</strong>
+              <div style="height:8px"></div>
+              <div class="progress-bar" id="hunger-bar"><div class="mental-bar" id="mental-hunger-bar" style="width:50%"></div></div>
+              <p class="mini">Valor: <span id="hunger-percentage">50</span>%</p>
+            </div>
+            <div class="card" style="padding:10px">
+              <strong>Sede</strong>
+              <div style="height:8px"></div>
+              <div class="progress-bar" id="thirst-bar"><div class="mental-bar" id="mental-thirst-bar" style="width:40%"></div></div>
+              <p class="mini">Valor: <span id="thirst-percentage">40</span>%</p>
+            </div>
 
-            <h4>Condições Temporárias</h4>
-            <div class="status-bar"><strong>Enjoo:</strong><div class="progress-bar" id="nausea-bar"><div class="mental-bar" id="mental-nausea-bar" style="width:10%"></div></div><p><span id="nausea-percentage">10</span>%</p></div>
-            <div class="status-bar"><strong>Fadiga:</strong><div class="progress-bar" id="fatigue-bar"><div class="mental-bar" id="mental-fatigue-bar" style="width:55%"></div></div><p><span id="fatigue-percentage">55</span>%</p></div>
-            <div class="status-bar"><strong>Estresse:</strong><div class="progress-bar" id="stress-bar"><div class="mental-bar" id="mental-stress-bar" style="width:50%"></div></div><p><span id="stress-percentage">50</span>%</p></div>
-            <div class="status-bar"><strong>Ansiedade:</strong><div class="progress-bar" id="anxiety-bar"><div class="mental-bar" id="mental-anxiety-bar" style="width:45%"></div></div><p><span id="anxiety-percentage">45</span>%</p></div>
+            <div class="card" style="padding:10px">
+              <strong>Estresse</strong>
+              <div style="height:8px"></div>
+              <div class="progress-bar" id="stress-bar"><div class="mental-bar" id="mental-stress-bar" style="width:50%"></div></div>
+              <p class="mini">Valor: <span id="stress-percentage">50</span>%</p>
+            </div>
+
+            <div class="card" style="padding:10px">
+              <strong>Ansiedade</strong>
+              <div style="height:8px"></div>
+              <div class="progress-bar" id="anxiety-bar"><div class="mental-bar" id="mental-anxiety-bar" style="width:45%"></div></div>
+              <p class="mini">Valor: <span id="anxiety-percentage">45</span>%</p>
+            </div>
           </div>
         </div>
 
       </section>
     </div>
 
-    <!-- Modal Importar -->
+    <!-- MODAL IMPORTAR -->
     <dialog id="importModal" class="modal">
       <div class="hd"><h3 style="margin:0">Importar JSON</h3></div>
-      <div class="bd"><textarea id="importText" rows="10" style="width:100%;resize:vertical;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text)"></textarea><small class="muted">Cole aqui o JSON exportado.</small></div>
-      <div class="ft" style="padding:12px;display:flex;justify-content:flex-end;gap:8px"><button class="ghost" onclick="importModal.close()">Cancelar</button><button id="confirmImport">Importar</button></div>
+      <div class="bd">
+        <textarea id="importText" rows="10" style="width:100%;resize:vertical;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text)"></textarea>
+        <small class="muted">Cole o JSON exportado aqui.</small>
+      </div>
+      <div style="padding:12px;display:flex;justify-content:flex-end;gap:8px">
+        <button class="ghost" onclick="importModal.close()">Cancelar</button>
+        <button id="confirmImport">Importar</button>
+      </div>
     </dialog>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script>
-    /******************************************************************
-     * CONFIGURAÇÃO — EDITE AQUI (somente dados / balanceamento)
-     * - multipliers: define o que cada ponto de atributo gera nas
-     *   estatísticas derivadas (valores somados aos base).
-     * - classBonuses / titleBonuses: objetos com bônus aplicados.
-     ******************************************************************/
-    const CONFIG = {
-      xpBase: 100,                 // XP inicial para lvl 1
-      xpGrowth: 1.15,              // multiplicador por nível
-      pointsPerLevel: 5,           // pontos ganhos por level-up
+<script>
+/******************************************************************
+ * BLOCO DE CONFIGURAÇÃO — EDITE AQUI APENAS (dados / balanceamento)
+ ******************************************************************/
+const CONFIG = {
+  xpBase: 100,
+  xpGrowth: 1.12,
+  pointsPerLevel: 5,
+  // multipliers por atributo (o que cada ponto dá nas derivadas)
+  multipliers: {
+    STR: { ATK: 2, HP: 5, CARRY: 2 },
+    VIT: { HP: 12, DEF: 3, CARRY: 1.5 },
+    INT: { MP: 10, ATK: 1 },
+    WIS: { MP: 14, RES: 2 },
+    AGI: { SPD: 1.5, DODGE: 0.25 },
+    LUK: { CRIT: 0.5 }
+  },
+  // lista inicial de classes possíveis com bônus (edite/adicione)
+  classBank: {
+    'Mago': { INT: 10, MP: 50 },
+    'Assassino': { AGI: 8, ATK: 12 },
+    'Guerreiro': { STR: 12, VIT: 8, DEF: 6 },
+    'Berserker': { STR: 18, ATK: 20, DEF: -2 }
+  },
+  // títulos predefinidos
+  titleBank: {
+    'Time eater': { INT: 20 },
+    'Assassino de lordes': { ATK: 50 },
+    'Traidor da Humanidade': { LUK: -20 }
+  }
+};
 
-      multipliers: {
-        STR: { ATK: 2, HP: 5 },
-        VIT: { HP: 10, DEF: 3 },
-        INT: { MP: 8, ATK: 1 },
-        WIS: { MP: 12, RES: 2 },
-        AGI: { SPD: 1.5, DODGE: 0.2 },
-        LUK: { CRIT: 0.5 }
-      },
+/******************************************************************
+ * ESTADO INICIAL (padrão) — salvo em localStorage como 'nephis_state'
+ ******************************************************************/
+const defaultState = () => ({
+  meta: { theme: localStorage.getItem('nephis_theme') || 'dark' },
+  profile: {
+    name: 'Nephis',
+    title: 'O Evoluído',
+    rank: 'S',
+    classes: ['Mago'],
+    titles: ['Time eater'],
+    level: 121,
+    xp: 0,
+    next: Math.round(CONFIG.xpBase * Math.pow(CONFIG.xpGrowth, 120)),
+    pool: 219
+  },
+  stats: { STR: 50, VIT: 800, INT: 300, WIS: 200, AGI: 120, LUK: 90 },
+  derived: { HP: 0, MP: 0, ATK: 0, DEF: 0, CRIT: 0, DODGE: 0, CARRY: 0 },
+  skills: [
+    { name: 'Golpe de Mana', lvl: 5, cost: 50 },
+    { name: 'Selo Sombrio', lvl: 3, cost: 30 }
+  ],
+  inventory: [
+    { name: 'Espada Enferrujada', qty: 1, weight: 5 },
+    { name: 'Poção Maior', qty: 3, weight: 0.5 }
+  ],
+  equips: { weapon: '-', armor: '-', acc: '-' },
+  quests: [
+    { name: 'Acorde neste novo mundo', status: 'Concluída' },
+    { name: 'Encontre um abrigo', status: 'Em andamento' }
+  ],
+  log: [],
+  blessings: [
+    { id: 'bl_1', name: 'Luz Ancestral', effect: 'HP+50', active: true },
+  ],
+  needs: {
+    hygiene: 100, sleep: 80, hunger: 50, thirst: 40,
+    fun: 75, social: 60, focus: 80, selfesteem: 65,
+    stress: 50, anxiety: 45
+  }
+});
 
-      // Extras: Bônus por classe (edite nomes + valores)
-      classBonuses: {
-        'Mago': { INT: 10, MP: 50 },
-        'Ilusionista': { LUK: 5, DODGE: 2 },
-        'Assassino': { AGI: 8, ATK: 12 }
-      },
+let state = JSON.parse(localStorage.getItem('nephis_state') || 'null') || defaultState();
 
-      // Títulos configuráveis com bônus (podem ser negativos)
-      titleBonuses: {
-        'Time eater': { INT: 20 },
-        'Traidor da Humanidade': { LUK: -20 },
-        'Assassino de lordes': { ATK: 50 }
-      }
-    };
+/******************************************************************
+ * UTILITÁRIOS
+ ******************************************************************/
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const toast = (msg, ms = 1800) => {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), ms);
+};
+const clamp = (n,a,b)=> Math.max(a,Math.min(b,n));
+const uid = (p='id') => p + '_' + Math.random().toString(36).slice(2,9);
 
-    // ---------- Estado inicial (salvo em localStorage como 'nephis_state') ----------
-    const defaultState = () => ({
-      meta: { theme: localStorage.getItem('nephis_theme') || 'dark' },
-      profile: {
-        name: 'Nephis', title: 'O Evoluído', rank: 'S', class: 'Mago',
-        level: 121, xp: 0, next: Math.round(CONFIG.xpBase * Math.pow(CONFIG.xpGrowth, 120)), pool: 219
-      },
-      // atributos base — ajuste como quiser (cada ponto afetará as derivadas via CONFIG.multipliers)
-      stats: { STR: 50, VIT: 800, INT: 300, WIS: 200, AGI: 120, LUK: 90 },
+/******************************************************************
+ * CÁLCULOS E APLICAÇÃO DE BÔNUS (classes/títulos/bênçãos)
+ ******************************************************************/
+function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
 
-      // derivadas são recalculadas pela função recalcDerived(); valores iniciais serão sobrescritos
-      derived: { HP: 0, MP: 0, ATK: 0, DEF: 0, CRIT: 0, DODGE: 0, CARRY: 0 },
-
-      skills: [ { name: 'Golpe de Mana', lvl: 5, cost: 50 }, { name: 'Selo Sombrio', lvl: 3, cost: 30 } ],
-      inventory: [ { name: 'Espada Enferrujada', qty: 1, weight: 5 }, { name: 'Poção Maior', qty: 3, weight: 0.5 } ],
-      equips: { weapon: '-', armor: '-', acc: '-' },
-      quests: [ { name: 'Acorde neste novo mundo', status: 'Concluída' }, { name: 'Encontre um abrigo', status: 'Em andamento' } ],
-      log: [],
-
-      // estado das barras de necessidades (valores 0-100)
-      needs: {
-        hygiene: 100, bathroom: 20, sleep: 80, weariness: 50, hunger: 50, thirst: 40, fun: 75, social: 60, focus: 80, selfesteem: 65,
-        nausea: 10, fatigue: 55, stress: 50, anxiety: 45, fear: 30, happiness: 80, desire: 70, time: 25, soul: 25, boredom: 25, anger: 20
-      }
-    });
-
-    let state = JSON.parse(localStorage.getItem('nephis_state') || 'null') || defaultState();
-
-    // ---------- Utilitários ----------
-    const $ = (s, r = document) => r.querySelector(s);
-    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-    const toast = (msg, ms = 1600) => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), ms); };
-    const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-
-    // ---------- Cálculos (derivadas, classes/títulos) ----------
-    function applyBonusesToAttrs(baseAttrs){
-      const attrs = Object.assign({}, baseAttrs);
-      // aplicar bônus de classe (state.profile.class pode ser um CSV no futuro)
-      const cls = state.profile.class;
-      if (cls && CONFIG.classBonuses[cls]){
-        Object.entries(CONFIG.classBonuses[cls]).forEach(([k,v]) => { attrs[k] = (attrs[k] || 0) + v; });
-      }
-      // aplicar títulos (procuramos títulos ativos no título/metadata do profile.title ou você poderá adaptar)
-      Object.entries(CONFIG.titleBonuses).forEach(([title,bonus]) => {
-        if (state.profile.title && state.profile.title.toLowerCase().includes(title.toLowerCase())){
-          Object.entries(bonus).forEach(([k,v]) => { attrs[k] = (attrs[k] || 0) + v; });
+function aggregateAttributeBonuses(){
+  // retorna objeto { STR: +x, INT: +y, ... } vindos de classes/titles/blessings
+  const bonuses = {};
+  // classes: cada classe no state.profile.classes aplica os bônus do CONFIG.classBank (se existir)
+  (state.profile.classes || []).forEach(cls => {
+    const b = CONFIG.classBank[cls];
+    if (b) Object.entries(b).forEach(([k,v]) => bonuses[k] = (bonuses[k]||0) + v);
+  });
+  // titles
+  (state.profile.titles || []).forEach(title => {
+    const b = CONFIG.titleBank[title];
+    if (b) Object.entries(b).forEach(([k,v]) => bonuses[k] = (bonuses[k]||0) + v);
+  });
+  // blessings: allow Blessings to modify attributes via naming convention (ex.: HP+50 not as attr; but we can parse basic ones)
+  (state.blessings || []).forEach(bl => {
+    if (bl.active && bl.effect){
+      // parse effects like "STR+5" or "HP+50" or "MP+30"
+      bl.effect.split(';').forEach(part=>{
+        const m = part.trim().match(/^([A-Za-z%]+)\s*([+-]\d+)(%?)/);
+        if (m){
+          const key = m[1].toUpperCase();
+          const val = parseInt(m[2],10);
+          // if it's attribute like STR, INT etc. apply to attribute bonuses
+          if (['STR','VIT','INT','WIS','AGI','LUK'].includes(key)){
+            bonuses[key] = (bonuses[key]||0) + val;
+          } else {
+            // for direct derivadas like HP/MP we'll handle later by storing as pseudo-bonus
+            bonuses[key] = (bonuses[key]||0) + val;
+          }
         }
       });
-      return attrs;
     }
+  });
+  return bonuses;
+}
 
-    function recalcDerived(){
-      // base values
-      const base = { HP: 80, MP: 30, ATK: 5, DEF: 3, CRIT: 2, DODGE: 1, CARRY: 30 };
-      // start from base
-      const d = Object.assign({}, base);
-      // create a copy of attributes, apply class/title bonuses to attributes (so bonuses give +STR etc.)
-      const attrsWithBonuses = applyBonusesToAttrs(state.stats);
-
-      // apply multipliers from CONFIG
-      Object.entries(attrsWithBonuses).forEach(([attr, val]) => {
-        const mul = CONFIG.multipliers[attr];
-        if (!mul) return;
-        Object.entries(mul).forEach(([target, factor]) => {
-          // multiplicador: fator * pontos do atributo
-          if (['CRIT','DODGE'].includes(target)) d[target] = (d[target] || 0) + val * factor;
-          else d[target] = (d[target] || 0) + val * factor;
-        });
-      });
-
-      // pequenas integrações / arredondamentos
-      d.HP = Math.round(d.HP);
-      d.MP = Math.round(d.MP);
-      d.ATK = Math.round(d.ATK);
-      d.DEF = Math.round(d.DEF);
-      d.CRIT = clamp(parseFloat(d.CRIT.toFixed(2)), 0, 99);
-      d.DODGE = clamp(parseFloat((d.DODGE || 0).toFixed(2)), 0, 99);
-      // carry derivado de STR e VIT (se multipliers não definir CARRY diretamente)
-      d.CARRY = Math.round(30 + (state.stats.STR || 0) * 2 + (state.stats.VIT || 0) * 1.5);
-
-      state.derived = d;
+function applyBonusesToAttrs(baseAttrs){
+  const attrs = Object.assign({}, baseAttrs);
+  const bonusAttrs = aggregateAttributeBonuses();
+  Object.entries(bonusAttrs).forEach(([k,v])=>{
+    if (['STR','VIT','INT','WIS','AGI','LUK'].includes(k)){
+      attrs[k] = (attrs[k]||0) + v;
     }
+  });
+  return attrs;
+}
 
-    // ---------- Persistência ----------
-    const persist = () => { localStorage.setItem('nephis_state', JSON.stringify(state)); localStorage.setItem('nephis_theme', state.meta.theme); };
+function recalcDerived(){
+  // base values
+  const base = { HP: 80, MP: 30, ATK: 5, DEF: 3, CRIT: 2, DODGE: 1, CARRY: 30 };
+  const d = Object.assign({}, base);
+  const attrsWithBonuses = applyBonusesToAttrs(state.stats);
 
-    // ---------- Render / DOM ----------
-    function renderProfile(){
-      $('#name').value = state.profile.name;
-      $('#title').value = state.profile.title;
-      $('#rank').textContent = 'Rank ' + (state.profile.rank || '—');
-      $('#classTag').textContent = 'Classe: ' + (state.profile.class || '—');
-      $('#lvl').textContent = state.profile.level;
-      $('#pts').textContent = state.profile.pool;
-      $('#pool').textContent = state.profile.pool;
-      const pct = clamp((state.profile.xp / state.profile.next) * 100, 0, 100);
-      $('#xpBar').style.width = pct + '%';
-      $('#xpTxt').textContent = `${state.profile.xp} / ${state.profile.next} EXP`;
-
-      $('#hp').textContent = state.derived.HP;
-      $('#mp').textContent = state.derived.MP;
-      $('#atk').textContent = state.derived.ATK;
-      $('#def').textContent = state.derived.DEF;
-      $('#crit').textContent = (state.derived.CRIT||0).toFixed(1) + '%';
-      $('#dodge').textContent = (state.derived.DODGE||0).toFixed(1) + '%';
-      $('#carry').textContent = Math.round(state.derived.CARRY || 0);
-
-      updateWeight();
-    }
-
-    function renderStats(){
-      const wrap = $('#stats'); wrap.innerHTML = '';
-      Object.entries(state.stats).forEach(([key,val])=>{
-        const row = document.createElement('div'); row.className = 'stat';
-        row.innerHTML = `
-          <div class="name">${key}</div>
-          <div class="val" aria-live="polite">${val}</div>
-          <div class="controls">
-            <button class="iconbtn" data-act="-" title="Diminuir">−</button>
-            <button class="iconbtn" data-act="+" title="Aumentar">+</button>
-          </div>`;
-        const [minus, plus] = row.querySelectorAll('button');
-        minus.addEventListener('click', ()=>{
-          if (state.stats[key] > 1){ state.stats[key]--; state.profile.pool++; recalcDerived(); renderAll(); log(`Atributo ${key} −1`); }
-        });
-        plus.addEventListener('click', ()=>{
-          if (state.profile.pool > 0){ state.stats[key]++; state.profile.pool--; recalcDerived(); renderAll(); log(`Atributo ${key} +1`); }
-          else toast('Sem pontos disponíveis');
-        });
-        wrap.appendChild(row);
-      });
-    }
-
-    function renderSkills(){
-      const tb = document.querySelector('#skillsTable tbody'); tb.innerHTML = '';
-      state.skills.forEach((sk,i)=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${sk.name}</td>
-          <td><div class="row"><span class="tag">Lv ${sk.lvl}</span> <button class="iconbtn">+</button> <button class="iconbtn">−</button></div></td>
-          <td>${sk.cost}</td>
-          <td class="right"><button class="btn ghost" data-action="use">Usar</button> <button class="btn ghost bad" data-action="del">Excluir</button></td>`;
-        const [up,down] = tr.querySelectorAll('.iconbtn');
-        up.addEventListener('click', ()=>{ sk.lvl++; log(`Habilidade ${sk.name} subiu para Lv ${sk.lvl}`); renderSkills(); persist(); });
-        down.addEventListener('click', ()=>{ if (sk.lvl>1){ sk.lvl--; renderSkills(); persist(); }});
-        tr.querySelector('[data-action="use"]').addEventListener('click', ()=>{
-          if (state.derived.MP >= sk.cost){ state.derived.MP -= sk.cost; log(`Usou ${sk.name} (−${sk.cost} MP)`); renderProfile(); persist(); }
-          else toast('MP insuficiente');
-        });
-        tr.querySelector('[data-action="del"]').addEventListener('click', ()=>{ state.skills.splice(i,1); renderSkills(); persist(); });
-        tb.appendChild(tr);
-      });
-    }
-
-    function renderInventory(){
-      const tb = document.querySelector('#invTable tbody'); tb.innerHTML = '';
-      state.inventory.forEach((it,i)=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${it.name}</td>
-          <td>${it.qty}</td>
-          <td>${it.weight}</td>
-          <td class="right"><button class="btn ghost" data-action="equip">Equipar</button> <button class="btn ghost" data-action="use">Usar</button> <button class="btn ghost bad" data-action="del">Remover</button></td>`;
-        tr.querySelector('[data-action="equip"]').addEventListener('click', ()=>{
-          if (/espada|lâmina|lanca|arco|cajado|machado/i.test(it.name)) state.equips.weapon = it.name;
-          else if(/armadura|peitoral|couraça|túnica|armour/i.test(it.name)) state.equips.armor = it.name;
-          else state.equips.acc = it.name;
-          recalcDerived(); renderProfile(); toast(`Equipado: ${it.name}`);
-          document.getElementById('equipWeapon').textContent = state.equips.weapon;
-          document.getElementById('equipArmor').textContent = state.equips.armor;
-          document.getElementById('equipAcc').textContent = state.equips.acc;
-          persist();
-        });
-        tr.querySelector('[data-action="use"]').addEventListener('click', ()=>{
-          if (/poção|poçao|pocao|potion/i.test(it.name)){
-            if (it.qty>0){ it.qty--; state.derived.HP = Math.min(state.derived.HP + 30, 80 + (state.stats.VIT||0)*12 + (state.stats.STR||0)*3); toast('+30 HP'); renderProfile(); renderInventory(); persist(); }
-          } else toast('Nada acontece...');
-        });
-        tr.querySelector('[data-action="del"]').addEventListener('click', ()=>{ state.inventory.splice(i,1); renderInventory(); updateWeight(); persist(); });
-        tb.appendChild(tr);
-      });
-      document.getElementById('equipWeapon').textContent = state.equips.weapon;
-      document.getElementById('equipArmor').textContent = state.equips.armor;
-      document.getElementById('equipAcc').textContent = state.equips.acc;
-      updateWeight();
-    }
-
-    function updateWeight(){
-      const total = state.inventory.reduce((a,b)=>a + (b.weight||0) * (b.qty||1), 0);
-      $('#weight').textContent = Math.round(total);
-      const cap = state.derived.CARRY || 0; $('#carry').textContent = Math.round(cap);
-      if (total > cap) toast('Sobrecarga! movimento reduzido');
-    }
-
-    function renderQuests(){
-      const tb = document.querySelector('#questTable tbody'); tb.innerHTML = '';
-      state.quests.forEach((q,i)=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${q.name}</td>
-          <td><select data-i="${i}"><option ${q.status==='Em andamento'?'selected':''}>Em andamento</option><option ${q.status==='Concluída'?'selected':''}>Concluída</option><option ${q.status==='Falhou'?'selected':''}>Falhou</option></select></td>
-          <td class="right"><button class="btn ghost" data-action="reward">Recompensa</button> <button class="btn ghost bad" data-action="del">Excluir</button></td>`;
-        tr.querySelector('select').addEventListener('change',(e)=>{ q.status = e.target.value; renderQuests(); persist(); });
-        tr.querySelector('[data-action="reward"]').addEventListener('click', ()=>{
-          if (q.status === 'Concluída'){ gainXP(50); addItem({ name: 'Moedas de Cobre', qty: 10, weight: 0.02 }); toast('+50 EXP, +10 cobre'); }
-          else toast('Conclua a missão para receber');
-        });
-        tr.querySelector('[data-action="del"]').addEventListener('click', ()=>{ state.quests.splice(i,1); renderQuests(); persist(); });
-        tb.appendChild(tr);
-      });
-    }
-
-    function renderLog(){ const wrap = $('#log'); wrap.innerHTML = ''; state.log.slice(-100).reverse().forEach(l=>{ const el=document.createElement('div'); el.className='pill'; el.innerHTML = l; wrap.appendChild(el); }); }
-
-    function renderAll(){ recalcDerived(); renderProfile(); renderStats(); renderSkills(); renderInventory(); renderQuests(); renderLog(); persist(); updateNeedsUI(); }
-
-    // ---------- Eventos Globais ----------
-    function setTheme(t){ document.documentElement.dataset.theme = t; state.meta.theme = t; persist(); }
-    document.getElementById('btnTheme').addEventListener('click', ()=> setTheme((state.meta.theme === 'dark') ? 'light' : 'dark'));
-
-    $('#btnSave').addEventListener('click', ()=>{ persist(); toast('Salvo!'); });
-    $('#btnLoad').addEventListener('click', ()=>{ state = JSON.parse(localStorage.getItem('nephis_state')||'null') || defaultState(); renderAll(); toast('Carregado!'); });
-
-    $('#btnExport').addEventListener('click', ()=>{ const data = JSON.stringify(state,null,2); const blob = new Blob([data],{type:'application/json'}); const a=document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='nephis-save.json'; a.click(); });
-
-    const importModal = $('#importModal'); $('#btnImport').addEventListener('click', ()=> importModal.showModal());
-    $('#confirmImport').addEventListener('click', ()=>{ try{ state = JSON.parse($('#importText').value); renderAll(); importModal.close(); toast('Importado!'); }catch(e){ toast('JSON inválido'); } });
-
-    $('#btnReset').addEventListener('click', ()=>{ if(confirm('Resetar para o padrão?')){ state = defaultState(); renderAll(); toast('Resetado'); } });
-
-    // inputs do perfil
-    $('#name').addEventListener('input', e=>{ state.profile.name = e.target.value; persist(); });
-    $('#title').addEventListener('input', e=>{ state.profile.title = e.target.value; persist(); });
-
-    // abas
-    $$('.tab').forEach(btn=> btn.addEventListener('click', ()=>{
-      $$('.tab').forEach(t=> t.classList.remove('active'));
-      btn.classList.add('active');
-      const name = btn.dataset.tab;
-      $$('.panel').forEach(p=> p.hidden = true);
-      $('#tab-' + name).hidden = false;
-    }));
-
-    // skills add
-    $('#addSkill').addEventListener('click', ()=>{
-      const n = $('#skillName').value.trim(); const c = parseInt($('#skillCost').value||'0',10);
-      if (!n) return toast('Nome da habilidade?');
-      state.skills.push({ name: n, lvl: 1, cost: clamp(c,0,999) }); $('#skillName').value=''; $('#skillCost').value=''; renderSkills(); persist();
+  // apply multipliers
+  Object.entries(attrsWithBonuses).forEach(([attr,val])=>{
+    const mul = CONFIG.multipliers[attr];
+    if (!mul) return;
+    Object.entries(mul).forEach(([target,factor])=>{
+      d[target] = (d[target]||0) + val * factor;
     });
+  });
 
-    // inventory add
-    function addItem(it){ const found = state.inventory.find(x=> x.name.toLowerCase()=== it.name.toLowerCase()); if (found) found.qty += it.qty; else state.inventory.push(it); renderInventory(); persist(); }
-    $('#addItem').addEventListener('click', ()=>{ const n = $('#itemName').value.trim(); const q = parseInt($('#itemQty').value||'1',10); if (!n) return toast('Nome do item?'); const w = Math.max(0.01, Math.round((Math.random()*4+0.2)*10)/10); addItem({ name: n, qty: clamp(q,1,999), weight: w }); $('#itemName').value=''; $('#itemQty').value=1; });
-
-    // quests add
-    $('#addQuest').addEventListener('click', ()=>{ const n = $('#questName').value.trim(); if(!n) return toast('Nome da missão?'); state.quests.push({ name: n, status: 'Em andamento' }); $('#questName').value=''; renderQuests(); persist(); });
-
-    // XP / Level / Log
-    function log(msg){ const time = new Date(); state.log.push(`<span class="muted">[${String(time.getHours()).padStart(2,'0')}:${String(time.getMinutes()).padStart(2,'0')}]</span> ${msg}`); renderLog(); persist(); }
-
-    function gainXP(amount){ state.profile.xp += amount; log(`Ganhou ${amount} EXP`); while(state.profile.xp >= state.profile.next){ state.profile.xp -= state.profile.next; state.profile.level++; state.profile.pool += CONFIG.pointsPerLevel; state.profile.next = Math.round(state.profile.next * CONFIG.xpGrowth + 10); toast(`Subiu para o nível ${state.profile.level}! +${CONFIG.pointsPerLevel} pontos`); } renderProfile(); persist(); }
-    $('#btnGainXP').addEventListener('click', ()=> gainXP(25));
-
-    // teclado
-    window.addEventListener('keydown', (e)=>{
-      if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
-      if (e.key.toLowerCase() === 's') { persist(); toast('Salvo!'); }
-      if (e.key.toLowerCase() === 'l') { state = JSON.parse(localStorage.getItem('nephis_state')||'null') || defaultState(); renderAll(); toast('Carregado!'); }
-      if (e.key.toLowerCase() === 't') { setTheme((state.meta.theme==='dark')?'light':'dark'); }
-      if (e.key.toLowerCase() === 'n') { gainXP(25); }
-    });
-
-    // ---------- Necessidades (UI) ----------
-    function updateNeedsUI(){
-      Object.entries(state.needs).forEach(([key,val])=>{
-        const elPct = document.getElementById(`${key}-percentage`);
-        const bar = document.getElementById(`mental-${key}-bar`);
-        if (!elPct || !bar) return;
-        elPct.innerText = val;
-        // cores: >70 verde, 40-70 amarelo, <40 vermelho
-        const color = val > 70 ? '#33cc33' : val > 40 ? '#ffcc00' : '#ff3333';
-        bar.style.backgroundColor = color; bar.style.width = `${val}%`;
-      });
+  // apply direct bonuses from blessings or titles that target derivadas (HP, MP etc.)
+  const bonusAttrs = aggregateAttributeBonuses();
+  ['HP','MP','ATK','DEF','CRIT','DODGE','CARRY'].forEach(key=>{
+    if (bonusAttrs[key]) {
+      d[key] = (d[key]||0) + bonusAttrs[key];
     }
+  });
 
-    // expose a small API to change needs via console for testing
-    window.NEED = {
-      set(k,v){ if(state.needs[k]!==undefined){ state.needs[k] = clamp(v,0,100); updateNeedsUI(); persist(); } },
-      inc(k,by=1){ if(state.needs[k]!==undefined){ state.needs[k] = clamp(state.needs[k]+by,0,100); updateNeedsUI(); persist(); } }
+  // rounding and clamps
+  d.HP = Math.round(d.HP);
+  d.MP = Math.round(d.MP);
+  d.ATK = Math.round(d.ATK);
+  d.DEF = Math.round(d.DEF);
+  d.CRIT = clamp(parseFloat((d.CRIT||0).toFixed(2)),0,99);
+  d.DODGE = clamp(parseFloat((d.DODGE||0).toFixed(2)),0,99);
+  d.CARRY = Math.round(d.CARRY || (30 + (state.stats.STR||0)*2 + (state.stats.VIT||0)*1.5));
+  state.derived = d;
+}
+
+/******************************************************************
+ * PERSISTÊNCIA
+ ******************************************************************/
+const persist = () => { localStorage.setItem('nephis_state', JSON.stringify(state)); localStorage.setItem('nephis_theme', state.meta.theme); };
+
+/******************************************************************
+ * RENDER / UI
+ ******************************************************************/
+function renderProfile(){
+  $('#name').value = state.profile.name;
+  $('#title').value = state.profile.title;
+  $('#classTag').textContent = 'Classes: ' + (state.profile.classes.join(', ') || '—');
+  $('#titlesTag').textContent = 'Títulos: ' + (state.profile.titles.join(', ') || '—');
+  $('#lvl').textContent = state.profile.level;
+  $('#pts').textContent = state.profile.pool;
+  $('#pool').textContent = state.profile.pool;
+  $('#infoName').textContent = state.profile.name;
+  $('#infoTitle').textContent = state.profile.title;
+  $('#infoLevel').textContent = state.profile.level;
+  $('#infoPool').textContent = state.profile.pool;
+
+  const pct = clamp((state.profile.xp / state.profile.next) * 100, 0, 100);
+  $('#xpBar').style.width = pct + '%';
+  $('#xpTxt').textContent = `${state.profile.xp} / ${state.profile.next} EXP`;
+
+  $('#hp').textContent = state.derived.HP;
+  $('#mp').textContent = state.derived.MP;
+  $('#atk').textContent = state.derived.ATK;
+  $('#def').textContent = state.derived.DEF;
+  $('#crit').textContent = (state.derived.CRIT||0).toFixed(1) + '%';
+  $('#dodge').textContent = (state.derived.DODGE||0).toFixed(1) + '%';
+  $('#carry').textContent = Math.round(state.derived.CARRY || 0);
+
+  // info small panel
+  $('#infoHP').textContent = state.derived.HP;
+  $('#infoMP').textContent = state.derived.MP;
+  $('#infoATK').textContent = state.derived.ATK;
+  $('#infoHPB').textContent = getBonusText('HP');
+  $('#infoMPB').textContent = getBonusText('MP');
+  $('#infoATKB').textContent = getBonusText('ATK');
+
+  // active buffs list
+  const active = $('#activeBuffs'); active.innerHTML = '';
+  const bonuses = aggregateAttributeBonuses();
+  Object.entries(bonuses).forEach(([k,v])=>{
+    const el = document.createElement('div'); el.className='buff'; el.textContent = `${k} ${v>=0?'+':''}${v}`; active.appendChild(el);
+  });
+
+  updateWeight();
+}
+
+function getBonusText(key){
+  const bonuses = aggregateAttributeBonuses();
+  return bonuses[key] ? (bonuses[key]>0?`+${bonuses[key]}`: `${bonuses[key]}`) : '+0';
+}
+
+function renderStats(){
+  const wrap = $('#stats'); wrap.innerHTML = '';
+  const gifs = {
+    HP: 'https://raw.githubusercontent.com/PrinnyXII/st/main/rep/HP.gif',
+    MP: 'https://raw.githubusercontent.com/PrinnyXII/st/main/rep/MP.gif',
+    ATK: 'https://raw.githubusercontent.com/PrinnyXII/st/main/rep/ATK.gif',
+    AGI: 'https://raw.githubusercontent.com/PrinnyXII/st/main/rep/AGI.gif',
+    DEF: 'https://raw.githubusercontent.com/PrinnyXII/st/main/rep/DEF.gif',
+    INT: 'https://raw.githubusercontent.com/PrinnyXII/st/main/rep/INT.gif'
+  };
+  Object.entries(state.stats).forEach(([key,val])=>{
+    const r = document.createElement('div'); r.className='stat';
+    const gif = gifs[key] || 'https://raw.githubusercontent.com/PrinnyXII/st/main/rep/SMP.gif';
+    r.innerHTML = `
+      <div class="gif"><img src="${gif}" alt="${key}" style="width:100%;height:100%;object-fit:cover" /></div>
+      <div>
+        <div class="name">${key}</div>
+        <div class="mini muted" id="${key}-sources"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <div class="val" id="${key}-val">${val}</div>
+        <div class="controls">
+          <button class="iconbtn" data-act="-" data-attr="${key}">−</button>
+          <button class="iconbtn" data-act="+" data-attr="${key}">+</button>
+        </div>
+      </div>
+    `;
+    wrap.appendChild(r);
+  });
+  // attach events
+  $$('.iconbtn[data-attr]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const attr = btn.dataset.attr;
+      const act = btn.dataset.act;
+      if (act === '+') {
+        if (state.profile.pool > 0) { state.stats[attr]++; state.profile.pool--; recalcDerived(); renderAll(); log(`Atributo ${attr} +1`); }
+        else toast('Sem pontos disponíveis');
+      } else {
+        if (state.stats[attr] > 1) { state.stats[attr]--; state.profile.pool++; recalcDerived(); renderAll(); log(`Atributo ${attr} −1`); }
+      }
     };
+  });
+  // show sources next to each attribute
+  Object.keys(state.stats).forEach(k=>{
+    const el = document.getElementById(k+'-sources');
+    const bonuses = aggregateAttributeBonuses();
+    if (!el) return;
+    const b = bonuses[k] || 0;
+    el.textContent = b ? `${b>0?'+':''}${b} (bônus)` : '';
+  });
+}
 
-    // ---------- Inicialização ----------
-    recalcDerived(); renderAll();
-  </script>
+function renderSkills(){
+  const tb = document.querySelector('#skillsTable tbody'); tb.innerHTML = '';
+  state.skills.forEach((sk,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${sk.name}</td>
+      <td>Lv ${sk.lvl}</td>
+      <td>${sk.cost}</td>
+      <td class="right">
+        <button class="ghost" data-action="use" data-i="${i}">Usar</button>
+        <button class="ghost" data-action="up" data-i="${i}">UP</button>
+        <button class="ghost bad" data-action="del" data-i="${i}">Excluir</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click', ()=> {
+      const i = parseInt(b.dataset.i,10);
+      const a = b.dataset.action;
+      const sk = state.skills[i];
+      if (a==='use'){ if (state.derived.MP >= sk.cost){ state.derived.MP -= sk.cost; log(`Usou ${sk.name} (−${sk.cost} MP)`); renderProfile(); persist(); } else toast('MP insuficiente'); }
+      if (a==='up'){ sk.lvl++; log(`Habilidade ${sk.name} upou para Lv ${sk.lvl}`); renderSkills(); persist(); }
+      if (a==='del'){ state.skills.splice(i,1); renderSkills(); persist(); }
+    });
+  });
+}
+
+function renderInventory(){
+  const tb = document.querySelector('#invTable tbody'); tb.innerHTML = '';
+  state.inventory.forEach((it,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${it.name}</td><td>${it.qty}</td><td>${it.weight}</td>
+      <td class="right">
+        <button class="ghost" data-action="equip" data-i="${i}">Equipar</button>
+        <button class="ghost" data-action="use" data-i="${i}">Usar</button>
+        <button class="ghost bad" data-action="del" data-i="${i}">Remover</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      const i = parseInt(btn.dataset.i,10); const act = btn.dataset.action; const it = state.inventory[i];
+      if (act==='equip'){
+        if (/espada|lâmina|lança|arco|cajado|machado/i.test(it.name)) state.equips.weapon = it.name;
+        else if (/armadura|peitoral|couraça|túnica/i.test(it.name)) state.equips.armor = it.name;
+        else state.equips.acc = it.name;
+        recalcDerived(); renderProfile(); toast(`Equipado: ${it.name}`); persist();
+      }
+      if (act==='use'){
+        if (/poção|poçao|pocao|potion/i.test(it.name)){
+          if (it.qty>0){ it.qty--; state.derived.HP = Math.min(state.derived.HP + 30, 1000000); toast('+30 HP'); renderProfile(); renderInventory(); persist(); }
+        } else toast('Nada acontece...');
+      }
+      if (act==='del'){ state.inventory.splice(i,1); renderInventory(); updateWeight(); persist(); }
+    });
+  });
+  document.getElementById('equipWeapon').textContent = state.equips.weapon;
+  document.getElementById('equipArmor').textContent = state.equips.armor;
+  document.getElementById('equipAcc').textContent = state.equips.acc;
+  updateWeight();
+}
+
+function updateWeight(){
+  const total = state.inventory.reduce((a,b)=>a + (b.weight||0) * (b.qty||1), 0);
+  $('#weight').textContent = Math.round(total);
+  const cap = state.derived.CARRY || 0; $('#carry').textContent = Math.round(cap);
+  if (total > cap) toast('Sobrecarga! movimento reduzido');
+}
+
+function renderQuests(){
+  const tb = document.querySelector('#questTable tbody'); tb.innerHTML = '';
+  state.quests.forEach((q,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${q.name}</td>
+      <td><select data-i="${i}"><option ${q.status==='Em andamento'?'selected':''}>Em andamento</option><option ${q.status==='Concluída'?'selected':''}>Concluída</option><option ${q.status==='Falhou'?'selected':''}>Falhou</option></select></td>
+      <td class="right">
+        <button class="ghost" data-action="reward" data-i="${i}">Recompensa</button>
+        <button class="ghost bad" data-action="del" data-i="${i}">Excluir</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('select').forEach(s=>{
+    s.addEventListener('change', e=>{ state.quests[parseInt(e.target.dataset.i,10)].status = e.target.value; persist(); renderQuests(); });
+  });
+  tb.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click', ()=> {
+      const i = parseInt(b.dataset.i,10); const a = b.dataset.action; const q = state.quests[i];
+      if (a==='reward'){ if (q.status==='Concluída'){ gainXP(50); addItem({ name: 'Moedas de Cobre', qty: 10, weight: 0.02 }); toast('+50 EXP, +10 cobre'); } else toast('Conclua a missão para receber'); }
+      if (a==='del'){ state.quests.splice(i,1); renderQuests(); persist(); }
+    });
+  });
+}
+
+function renderLog(){ const wrap = $('#log'); wrap.innerHTML = ''; state.log.slice().reverse().forEach(l=>{ const el=document.createElement('div'); el.className='pill'; el.innerHTML = l; wrap.appendChild(el); }); }
+
+/******************************************************************
+ * CLASSES / TITLES / BLESSINGS MANAGEMENT
+ ******************************************************************/
+function renderClassesTable(){
+  const tb = document.querySelector('#classesTable tbody'); tb.innerHTML = '';
+  // show known classes (state.profile.classes)
+  const all = Object.keys(CONFIG.classBank);
+  // show classes the player has + allow toggles
+  state.profile.classes.forEach((cls,i)=>{
+    const b = CONFIG.classBank[cls] || {};
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${cls}</td><td>${Object.entries(b).map(([k,v])=>`${k} ${v>=0?'+':''}${v}`).join(', ')}</td>
+      <td class="right">
+        <button class="ghost" data-action="remove" data-i="${i}">Remover</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+  // allow adding from bank
+  all.forEach(name=>{
+    if (!state.profile.classes.includes(name)){
+      const b = CONFIG.classBank[name];
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td style="opacity:.8">${name}</td><td style="opacity:.8">${Object.entries(b).map(([k,v])=>`${k} ${v>=0?'+':''}${v}`).join(', ')}</td>
+        <td class="right"><button class="ghost" data-action="add" data-name="${name}">Equipar</button></td>`;
+      tb.appendChild(tr);
+    }
+  });
+  tb.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click', ()=> {
+      const a = b.dataset.action;
+      if (a==='remove'){ const i = parseInt(b.dataset.i,10); const removed = state.profile.classes.splice(i,1); log(`Classe removida: ${removed}`); recalcDerived(); renderAll(); persist(); }
+      if (a==='add'){ const name = b.dataset.name; state.profile.classes.push(name); log(`Classe equipada: ${name}`); recalcDerived(); renderAll(); persist(); }
+    });
+  });
+}
+
+function renderTitlesTable(){
+  const tb = document.querySelector('#titlesTable tbody'); tb.innerHTML = '';
+  state.profile.titles.forEach((title,i)=>{
+    const b = CONFIG.titleBank[title] || {};
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${title}</td><td>${Object.entries(b).map(([k,v])=>`${k} ${v>=0?'+':''}${v}`).join(', ')}</td>
+      <td class="right"><button class="ghost" data-action="remove" data-i="${i}">Remover</button></td>`;
+    tb.appendChild(tr);
+  });
+  // show bank
+  Object.keys(CONFIG.titleBank).forEach(name=>{
+    if (!state.profile.titles.includes(name)){
+      const b = CONFIG.titleBank[name];
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td style="opacity:.8">${name}</td><td style="opacity:.8">${Object.entries(b).map(([k,v])=>`${k} ${v>=0?'+':''}${v}`).join(', ')}</td>
+        <td class="right"><button class="ghost" data-action="add" data-name="${name}">Equipar</button></td>`;
+      tb.appendChild(tr);
+    }
+  });
+  tb.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click', ()=> {
+      const a = b.dataset.action;
+      if (a==='remove'){ const i = parseInt(b.dataset.i,10); const removed = state.profile.titles.splice(i,1); log(`Título removido: ${removed}`); recalcDerived(); renderAll(); persist(); }
+      if (a==='add'){ const name = b.dataset.name; state.profile.titles.push(name); log(`Título equipado: ${name}`); recalcDerived(); renderAll(); persist(); }
+    });
+  });
+}
+
+function renderBlessings(){
+  const wrap = $('#blessingsList'); wrap.innerHTML = '';
+  state.blessings.forEach(b=>{
+    const el = document.createElement('div'); el.className='pill';
+    el.innerHTML = `<div style="display:flex;gap:8px;align-items:center"><strong>${b.name}</strong><div class="mini muted">${b.effect}</div></div>
+      <div style="display:flex;gap:6px">
+        <button class="ghost mini" data-act="toggle" data-id="${b.id}">${b.active?'Desativar':'Ativar'}</button>
+        <button class="ghost bad mini" data-act="remove" data-id="${b.id}">Remover</button>
+      </div>`;
+    wrap.appendChild(el);
+  });
+  wrap.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      const act = btn.dataset.act; const id = btn.dataset.id;
+      if (act==='toggle'){ const b = state.blessings.find(x=>x.id===id); if (b){ b.active = !b.active; log(`${b.active?'Ativou':'Desativou'} bênção ${b.name}`); renderBlessings(); recalcDerived(); renderAll(); persist(); } }
+      if (act==='remove'){ state.blessings = state.blessings.filter(x=>x.id!==id); renderBlessings(); persist(); }
+    });
+  });
+}
+
+/******************************************************************
+ * INTERAÇÕES GERAIS
+ ******************************************************************/
+function addItem(it){
+  const found = state.inventory.find(x=> x.name.toLowerCase()=== it.name.toLowerCase());
+  if (found) found.qty += it.qty; else state.inventory.push(it);
+  renderInventory(); persist();
+}
+
+function log(msg){
+  const time = new Date();
+  state.log.push(`<span class="muted">[${String(time.getHours()).padStart(2,'0')}:${String(time.getMinutes()).padStart(2,'0')}]</span> ${msg}`);
+  renderLog(); persist();
+}
+
+function gainXP(amount){
+  state.profile.xp += amount; log(`Ganhou ${amount} EXP`);
+  // bounce animation
+  const xpBar = $('#xpBar'); xpBar.classList.add('xp-glow'); setTimeout(()=>xpBar.classList.remove('xp-glow'),700);
+  while(state.profile.xp >= state.profile.next){
+    state.profile.xp -= state.profile.next;
+    state.profile.level++;
+    state.profile.pool += CONFIG.pointsPerLevel;
+    // increase next
+    state.profile.next = Math.round(state.profile.next * CONFIG.xpGrowth + 10);
+    toast(`Subiu para o nível ${state.profile.level}! +${CONFIG.pointsPerLevel} pontos`);
+    log(`Subiu para o nível ${state.profile.level} (+${CONFIG.pointsPerLevel} pontos)`);
+  }
+  recalcDerived(); renderAll(); persist();
+}
+
+/******************************************************************
+ * SALVAR / CARREGAR / EXPORT / IMPORT
+ ******************************************************************/
+$('#btnSave').addEventListener('click', ()=>{ persist(); toast('Salvo!'); });
+$('#btnLoad').addEventListener('click', ()=>{ state = JSON.parse(localStorage.getItem('nephis_state')||'null') || defaultState(); recalcDerived(); renderAll(); toast('Carregado!'); });
+$('#btnExport').addEventListener('click', ()=>{ const data = JSON.stringify(state,null,2); const blob = new Blob([data],{type:'application/json'}); const a=document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='nephis-save.json'; a.click(); });
+const importModal = $('#importModal');
+$('#btnImport').addEventListener('click', ()=> importModal.showModal());
+$('#confirmImport').addEventListener('click', ()=>{ try{ const val = JSON.parse($('#importText').value); state = val; recalcDerived(); renderAll(); importModal.close(); toast('Importado!'); } catch(e){ toast('JSON inválido'); }});
+$('#btnReset').addEventListener('click', ()=>{ if(confirm('Resetar para o padrão?')){ state = defaultState(); recalcDerived(); renderAll(); toast('Resetado'); }});
+
+/******************************************************************
+ * EVENTOS E CONTROLES (inputs / abas / atalhos)
+ ******************************************************************/
+$('#name').addEventListener('input', e=>{ state.profile.name = e.target.value; persist(); renderProfile(); });
+$('#title').addEventListener('input', e=>{ state.profile.title = e.target.value; persist(); renderProfile(); });
+
+$$('.tab').forEach(btn=> btn.addEventListener('click', ()=>{
+  $$('.tab').forEach(t=> t.classList.remove('active'));
+  btn.classList.add('active');
+  const name = btn.dataset.tab;
+  $$('.panel').forEach(p=> p.hidden = true);
+  $('#tab-' + name).hidden = false;
+}));
+
+// adicionar skill
+$('#addSkill').addEventListener('click', ()=>{
+  const n = $('#skillName').value.trim(); const c = parseInt($('#skillCost').value||'0',10);
+  if (!n) return toast('Nome da habilidade?');
+  state.skills.push({ name: n, lvl: 1, cost: clamp(c,0,999) });
+  $('#skillName').value=''; $('#skillCost').value=''; renderSkills(); persist();
+});
+
+// adicionar item
+$('#addItem').addEventListener('click', ()=>{
+  const n = $('#itemName').value.trim(); const q = parseInt($('#itemQty').value||'1',10);
+  if (!n) return toast('Nome do item?');
+  const w = Math.max(0.01, Math.round((Math.random()*4+0.2)*10)/10);
+  addItem({ name: n, qty: clamp(q,1,999), weight: w });
+  $('#itemName').value=''; $('#itemQty').value=1;
+});
+
+// adicionar quest
+$('#addQuest').addEventListener('click', ()=>{ const n = $('#questName').value.trim(); if (!n) return toast('Nome da missão?'); state.quests.push({ name: n, status: 'Em andamento' }); $('#questName').value=''; renderQuests(); persist(); });
+
+// ganhar XP botão
+$('#btnGainXP').addEventListener('click', ()=> gainXP(25));
+
+// teclado atalhos
+window.addEventListener('keydown',(e)=>{
+  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.key.toLowerCase() === 's'){ persist(); toast('Salvo!'); }
+  if (e.key.toLowerCase() === 'l'){ state = JSON.parse(localStorage.getItem('nephis_state')||'null') || defaultState(); recalcDerived(); renderAll(); toast('Carregado!'); }
+  if (e.key.toLowerCase() === 't'){ setTheme((state.meta.theme==='dark')?'light':'dark'); }
+  if (e.key.toLowerCase() === 'n'){ gainXP(25); }
+});
+
+/******************************************************************
+ * CLASSES / TITLES / BLESSINGS UI EVENTS
+ ******************************************************************/
+$('#addClass').addEventListener('click', ()=>{
+  const name = $('#classAddName').value.trim();
+  if (!name) return toast('Nome da classe?');
+  // allow adding custom class with no bonuses
+  if (!CONFIG.classBank[name]) CONFIG.classBank[name] = {};
+  state.profile.classes.push(name); $('#classAddName').value=''; renderClassesTable(); recalcDerived(); renderAll(); persist();
+});
+$('#addTitle').addEventListener('click', ()=>{
+  const name = $('#titleAddName').value.trim(); if (!name) return toast('Nome do título?');
+  if (!CONFIG.titleBank[name]) CONFIG.titleBank[name] = {};
+  state.profile.titles.push(name); $('#titleAddName').value=''; renderTitlesTable(); recalcDerived(); renderAll(); persist();
+});
+$('#addBlessing').addEventListener('click', ()=>{
+  const name = $('#blessingName').value.trim(); if (!name) return toast('Nome da bênção?');
+  const id = uid('bl'); state.blessings.push({ id, name, effect: 'HP+50', active: true }); $('#blessingName').value=''; renderBlessings(); recalcDerived(); renderAll(); persist();
+});
+$('#toggleAllClasses').addEventListener('click', ()=> {
+  if (state.profile.classes.length) { state.profile.classes = []; toast('Todas as classes desequipadas'); } else { state.profile.classes = Object.keys(CONFIG.classBank); toast('Todas as classes equipadas'); }
+  recalcDerived(); renderAll(); persist();
+});
+$('#toggleAllTitles').addEventListener('click', ()=> {
+  if (state.profile.titles.length) { state.profile.titles = []; toast('Todos os títulos desequipados'); } else { state.profile.titles = Object.keys(CONFIG.titleBank); toast('Todos os títulos equipados'); }
+  recalcDerived(); renderAll(); persist();
+});
+
+/******************************************************************
+ * NECESSIDADES (UI update)
+ ******************************************************************/
+function updateNeedsUI(){
+  Object.entries(state.needs).forEach(([key,val])=>{
+    const elPct = document.getElementById(`${key}-percentage`);
+    const bar = document.getElementById(`mental-${key}-bar`);
+    if (!elPct || !bar) return;
+    elPct.innerText = val;
+    const color = val > 70 ? '#33cc33' : val > 40 ? '#ffcc00' : '#ff3333';
+    bar.style.backgroundColor = color; bar.style.width = `${val}%`;
+  });
+}
+
+// small API for console testing
+window.NEED = {
+  set(k,v){ if (state.needs[k]!==undefined){ state.needs[k] = clamp(v,0,100); updateNeedsUI(); persist(); } },
+  inc(k,by=1){ if (state.needs[k]!==undefined){ state.needs[k] = clamp(state.needs[k]+by,0,100); updateNeedsUI(); persist(); } }
+};
+
+/******************************************************************
+ * INICIALIZAÇÃO
+ ******************************************************************/
+function renderAll(){
+  recalcDerived();
+  renderProfile();
+  renderStats();
+  renderSkills();
+  renderInventory();
+  renderQuests();
+  renderLog();
+  renderClassesTable();
+  renderTitlesTable();
+  renderBlessings();
+  updateNeedsUI();
+  persist();
+}
+
+// inicial
+recalcDerived();
+renderAll();
+
+/******************************************************************
+ * Helpers extras (ex.: preencher campos info)
+ ******************************************************************/
+function renderQuests(){ // re-implementado para garantir atualizacao
+  const tb = document.querySelector('#questTable tbody'); tb.innerHTML = '';
+  state.quests.forEach((q,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${q.name}</td>
+      <td><select data-i="${i}"><option ${q.status==='Em andamento'?'selected':''}>Em andamento</option><option ${q.status==='Concluída'?'selected':''}>Concluída</option><option ${q.status==='Falhou'?'selected':''}>Falhou</option></select></td>
+      <td class="right"><button class="ghost" data-action="reward" data-i="${i}">Recompensa</button> <button class="ghost bad" data-action="del" data-i="${i}">Excluir</button></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('select').forEach(s=>{
+    s.addEventListener('change', e=>{ state.quests[parseInt(e.target.dataset.i,10)].status = e.target.value; persist(); renderQuests(); });
+  });
+  tb.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click', ()=> {
+      const i = parseInt(b.dataset.i,10); const a = b.dataset.action; const q = state.quests[i];
+      if (a==='reward'){ if (q.status==='Concluída'){ gainXP(50); addItem({ name: 'Moedas de Cobre', qty: 10, weight: 0.02 }); toast('+50 EXP, +10 cobre'); } else toast('Conclua a missão para receber'); }
+      if (a==='del'){ state.quests.splice(i,1); renderQuests(); persist(); }
+    });
+  });
+}
+
+/******************************************************************
+ * Preencher campos de info pequenos
+ ******************************************************************/
+function fillInfoPanel(){
+  $('#infoLevel').textContent = state.profile.level;
+  $('#infoHP').textContent = state.derived.HP;
+  $('#infoMP').textContent = state.derived.MP;
+  $('#infoATK').textContent = state.derived.ATK;
+  $('#infoHPB').textContent = getBonusText('HP');
+  $('#infoMPB').textContent = getBonusText('MP');
+  $('#infoATKB').textContent = getBonusText('ATK');
+}
+setInterval(()=>{ fillInfoPanel(); }, 1000);
+
+</script>
 </body>
 </html>
